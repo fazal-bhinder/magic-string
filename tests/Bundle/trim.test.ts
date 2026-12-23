@@ -109,14 +109,20 @@ describe('bundle', () => {
     })
 
     it('should trim empty lines ended by LS and PS', () => {
-      const b = new Bundle({ separator: '\u2028' })
+      const b = new Bundle({ intro: '\u2028', separator: '\u2028' })
 
       b.addSource({
-        content: new MagicString('\u2028abc\u2029'),
+        content: new MagicString('\u2028'),
+      })
+      b.addSource({
+        content: new MagicString('\n a\u2029b \r'),
+      })
+      b.addSource({
+        content: new MagicString('\u2029'),
       })
 
       b.trimLines()
-      assert.equal(b.toString(), 'abc')
+      assert.equal(b.toString(), ' a\u2029b ')
     })
 
     it('should stop trimEnd at a separator that is not whitespace', () => {

@@ -516,7 +516,7 @@ export class Bundle {
    * Removes empty lines from the start and end.
    */
   trimLines(): this {
-    return this.trim('[\\r\\n\u2028\u2029]')
+    return this.trim('[\\r\\n\\u2028\\u2029]')
   }
 
   /**

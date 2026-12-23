@@ -185,6 +185,9 @@ describe('magicString', () => {
       assert.equal(new MagicString('abc\u2028def').lastLine(), 'def')
       assert.equal(new MagicString('abc\u2029def').lastLine(), 'def')
       assert.equal(new MagicString('abc\r\ndef').lastLine(), 'def')
+      assert.equal(new MagicString('abc\r').lastLine(), '')
+      assert.equal(new MagicString('abc\u2028').lastLine(), '')
+      assert.equal(new MagicString('abc\u2029').lastLine(), '')
 
       const s = new MagicString('abcdef')
       s.overwrite(3, 4, '\u2028')
